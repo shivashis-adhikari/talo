@@ -1,0 +1,24 @@
+{
+  "id": "talk", "kind": "pptx", "name": "Class presentation", "group": "School",
+  "about": "Five slides for a short talk, with notes for what to say.",
+  "ops": [
+    {"op": "set_shape_text", "slide": "256", "shape": "2", "paragraphs": [{"text": "Title of your talk"}]},
+    {"op": "set_shape_text", "slide": "256", "shape": "3", "paragraphs": [{"text": "Your name"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "257", "shape": "2", "paragraphs": [{"text": "What I wanted to find out"}]},
+    {"op": "set_shape_text", "slide": "257", "shape": "3", "paragraphs": [{"text": "Your question"}, {"text": "Why you chose it"}]},
+    {"op": "set_notes", "slide": "257", "text": "Say hello and tell them why this interests you."},
+    {"op": "add_slide", "layout": "Two columns"},
+    {"op": "set_shape_text", "slide": "258", "shape": "2", "paragraphs": [{"text": "What I found"}]},
+    {"op": "set_shape_text", "slide": "258", "shape": "3", "paragraphs": [{"text": "The most important thing first"}, {"text": "The evidence for it"}]},
+    {"op": "set_shape_text", "slide": "258", "shape": "4", "paragraphs": [{"text": "A photo, map or chart goes here"}]},
+    {"op": "set_notes", "slide": "258", "text": "Explain the picture before you talk about it."},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "259", "shape": "2", "paragraphs": [{"text": "What it means"}]},
+    {"op": "set_shape_text", "slide": "259", "shape": "3", "paragraphs": [{"text": "What surprised you"}, {"text": "What you would look at next"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "260", "shape": "2", "paragraphs": [{"text": "Sources"}]},
+    {"op": "set_shape_text", "slide": "260", "shape": "3", "paragraphs": [{"text": "Author, title, year"}, {"text": "Website and the date you visited it"}]},
+    {"op": "set_notes", "slide": "260", "text": "Thank everyone and ask if there are questions."}
+  ]
+}

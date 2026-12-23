@@ -1,0 +1,20 @@
+{
+  "id": "essay", "kind": "docx", "name": "Essay", "group": "School",
+  "about": "Title, argument, evidence and sources, with room for your details.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"style": "Title", "text": "Your essay title"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "Your name, course and date", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Introduction"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Say what the essay is about, why it matters, and the point you are going to make. End the paragraph with that point in one clear sentence."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "First point"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Start with the claim. Then give the evidence: a quotation, a figure or an example. Finish by explaining how it supports your argument."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Second point"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Build on the first point, or show a different side of the question."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "The other side"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Give the strongest argument against your view, and explain why you still hold it."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Conclusion"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Return to the question. Say what you have shown and what follows from it. Avoid adding new evidence here."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Sources"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Author, A. (Year). Title of the book or article. Publisher."}}
+  ]
+}

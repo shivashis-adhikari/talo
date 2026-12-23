@@ -1,0 +1,24 @@
+{
+  "id": "cv", "kind": "docx", "name": "CV", "group": "Personal",
+  "about": "A one-page CV that is easy to scan.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"style": "Title", "text": "Your name"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "Town, phone, email, website", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Two sentences on what you do and what you are looking for."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Experience"}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading2", "text": "Job title, company"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "2023 to now", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What you were responsible for, and for how many people or how much money", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Something you improved, with the number that shows it", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading2", "text": "Job title, company"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "2020 to 2023", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What you did and what came of it", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Education"}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading2", "text": "Qualification, school or university"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "2017 to 2020", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Subjects, grade, or a project worth mentioning."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Skills"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Languages, and how well you speak them", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Tools and certificates", "list": {"num": "bullet"}}}
+  ]
+}

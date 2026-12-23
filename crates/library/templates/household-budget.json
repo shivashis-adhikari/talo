@@ -1,0 +1,21 @@
+{
+  "id": "household-budget", "kind": "xlsx", "name": "Household budget", "group": "Personal",
+  "about": "Plan the month, note what you spent, and see what is left.",
+  "ops": [
+    {"op": "rename_sheet", "sheet": "Sheet1", "name": "Budget"},
+    {"op": "set_cells", "sheet": "Budget", "cells": [{"cell": "A1", "value": "Household budget"}, {"cell": "A2", "value": "Type over the example numbers. Totals work themselves out."}, {"cell": "A4", "value": "Money in"}, {"cell": "B4", "value": "Planned"}, {"cell": "C4", "value": "Actual"}, {"cell": "D4", "value": "Difference"}, {"cell": "A5", "value": "Pay"}, {"cell": "B5", "value": "2600"}, {"cell": "C5", "value": "2600"}, {"cell": "D5", "value": "=C5-B5"}, {"cell": "A6", "value": "Other"}, {"cell": "B6", "value": "150"}, {"cell": "C6", "value": "120"}, {"cell": "D6", "value": "=C6-B6"}, {"cell": "A7", "value": "Total in"}, {"cell": "B7", "value": "=SUM(B5:B6)"}, {"cell": "C7", "value": "=SUM(C5:C6)"}, {"cell": "D7", "value": "=C7-B7"}, {"cell": "A9", "value": "Money out"}, {"cell": "B9", "value": "Planned"}, {"cell": "C9", "value": "Actual"}, {"cell": "D9", "value": "Difference"}, {"cell": "A10", "value": "Rent or mortgage"}, {"cell": "B10", "value": "950"}, {"cell": "C10", "value": "950"}, {"cell": "D10", "value": "=B10-C10"}, {"cell": "A11", "value": "Food"}, {"cell": "B11", "value": "420"}, {"cell": "C11", "value": "465"}, {"cell": "D11", "value": "=B11-C11"}, {"cell": "A12", "value": "Energy and water"}, {"cell": "B12", "value": "180"}, {"cell": "C12", "value": "172"}, {"cell": "D12", "value": "=B12-C12"}, {"cell": "A13", "value": "Transport"}, {"cell": "B13", "value": "140"}, {"cell": "C13", "value": "128"}, {"cell": "D13", "value": "=B13-C13"}, {"cell": "A14", "value": "Phone and internet"}, {"cell": "B14", "value": "55"}, {"cell": "C14", "value": "55"}, {"cell": "D14", "value": "=B14-C14"}, {"cell": "A15", "value": "Fun"}, {"cell": "B15", "value": "160"}, {"cell": "C15", "value": "205"}, {"cell": "D15", "value": "=B15-C15"}, {"cell": "A16", "value": "Savings"}, {"cell": "B16", "value": "300"}, {"cell": "C16", "value": "300"}, {"cell": "D16", "value": "=B16-C16"}, {"cell": "A17", "value": "Total out"}, {"cell": "B17", "value": "=SUM(B10:B16)"}, {"cell": "C17", "value": "=SUM(C10:C16)"}, {"cell": "D17", "value": "=B17-C17"}, {"cell": "A19", "value": "Left over"}, {"cell": "B19", "value": "=B7-B17"}, {"cell": "C19", "value": "=C7-C17"}, {"cell": "D19", "value": "=C19-B19"}]},
+    {"op": "format_cells", "sheet": "Budget", "range": "A1:D1", "format": {"size": 18, "bold": true}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A2:D2", "format": {"color": "5B6472"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A4:D4", "format": {"bold": true, "color": "FFFFFF", "fill": "1F7A5C"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A9:D9", "format": {"bold": true, "color": "FFFFFF", "fill": "1F7A5C"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "B4:D4", "format": {"align": "right"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "B9:D9", "format": {"align": "right"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "B5:D19", "format": {"number_format": "#,##0;[Red]-#,##0"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A7:D7", "format": {"bold": true, "border": "top"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A17:D17", "format": {"bold": true, "border": "top"}},
+    {"op": "format_cells", "sheet": "Budget", "range": "A19:D19", "format": {"bold": true, "fill": "E3F1EB", "size": 12}},
+    {"op": "size_lines", "sheet": "Budget", "axis": "columns", "from": 1, "to": 1, "size": 170},
+    {"op": "size_lines", "sheet": "Budget", "axis": "columns", "from": 2, "to": 4, "size": 95},
+    {"op": "add_chart", "sheet": "Budget", "kind": "bar", "range": "A9:C16", "title": "Planned and actual", "at": "F4"}
+  ]
+}

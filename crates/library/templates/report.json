@@ -1,0 +1,23 @@
+{
+  "id": "report", "kind": "docx", "name": "Report", "group": "Work",
+  "about": "Summary first, then findings, figures and next steps.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"style": "Title", "text": "Report title"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "Prepared by, for whom, date", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Summary"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "The whole report in one paragraph: what you looked at, what you found and what you recommend. Many people will read only this."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "What we looked at"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "The question, the period and where the information came from."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "What we found"}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading2", "text": "First finding"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "State it, then show the evidence."}},
+    {"op": "insert_table", "rows": [["Measure", "Last year", "This year", "Change"], ["First measure", "0", "0", "0%"], ["Second measure", "0", "0", "0%"]]},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading2", "text": "Second finding"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "State it, then show the evidence."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "What we recommend"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "The most important step, who does it and by when", "list": {"num": "number"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "The next step", "list": {"num": "number"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Open questions"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What we still don't know", "list": {"num": "bullet"}}}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "meeting-notes", "kind": "docx", "name": "Meeting notes", "group": "Work",
+  "about": "Agenda, decisions, and who does what by when.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"style": "Title", "text": "Meeting: subject"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "Date, place, who was there", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Agenda"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "First topic", "list": {"num": "number"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Second topic", "list": {"num": "number"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Anything else", "list": {"num": "number"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Decisions"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What was decided, and why", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "To do"}},
+    {"op": "insert_table", "rows": [["What", "Who", "By when"], ["", "", ""], ["", "", ""], ["", "", ""]]},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Notes"}},
+    {"op": "insert_paragraph", "paragraph": {"text": ""}}
+  ]
+}

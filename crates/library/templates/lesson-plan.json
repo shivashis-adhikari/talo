@@ -1,0 +1,22 @@
+{
+  "id": "lesson-plan", "kind": "docx", "name": "Lesson plan", "group": "Teaching",
+  "about": "Aims, timings, materials and homework for one lesson.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"style": "Title", "text": "Lesson plan: topic"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "Class, date, length of lesson", "color": "5B6472"}]}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "By the end of the lesson"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Pupils can explain the main idea in their own words", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Pupils can use it to solve a new problem", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Timings"}},
+    {"op": "insert_table", "rows": [["Minutes", "What happens", "What pupils do"], ["0 to 10", "Recap of last lesson", "Answer three quick questions"], ["10 to 25", "Introduce the new idea with an example", "Take notes and ask questions"], ["25 to 45", "Practice in pairs", "Work through the exercise sheet"], ["45 to 55", "Go over the answers", "Compare and correct"], ["55 to 60", "Exit question", "Write one sentence"]]},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Materials"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Exercise sheet, one per pair", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Slides", "list": {"num": "bullet"}}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Support and challenge"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Note what helps pupils who are stuck, and what stretches those who finish early."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Homework"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What to do, and when it is due."}},
+    {"op": "insert_paragraph", "paragraph": {"style": "Heading1", "text": "Afterwards"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "What went well, and what to change next time."}}
+  ]
+}

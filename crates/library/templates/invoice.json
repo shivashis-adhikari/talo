@@ -1,0 +1,27 @@
+{
+  "id": "invoice", "kind": "xlsx", "name": "Invoice", "group": "Work",
+  "about": "Hours or items, tax and the total to pay.",
+  "ops": [
+    {"op": "rename_sheet", "sheet": "Sheet1", "name": "Invoice"},
+    {"op": "set_cells", "sheet": "Invoice", "cells": [{"cell": "A1", "value": "Invoice"}, {"cell": "A2", "value": "Your business, address, tax number"}, {"cell": "A4", "value": "Bill to"}, {"cell": "B4", "value": "Customer name"}, {"cell": "D4", "value": "Number"}, {"cell": "E4", "value": "2026-001"}, {"cell": "B5", "value": "Customer address"}, {"cell": "D5", "value": "Date"}, {"cell": "E5", "value": "2026-01-15"}, {"cell": "D6", "value": "Due"}, {"cell": "E6", "value": "=E5+30"}, {"cell": "A8", "value": "What"}, {"cell": "C8", "value": "Quantity"}, {"cell": "D8", "value": "Price"}, {"cell": "E8", "value": "Amount"}, {"cell": "A9", "value": "First item or service"}, {"cell": "C9", "value": "4"}, {"cell": "D9", "value": "85"}, {"cell": "E9", "value": "=C9*D9"}, {"cell": "A10", "value": "Second item or service"}, {"cell": "C10", "value": "1"}, {"cell": "D10", "value": "240"}, {"cell": "E10", "value": "=C10*D10"}, {"cell": "E11", "value": "=C11*D11"}, {"cell": "E12", "value": "=C12*D12"}, {"cell": "D14", "value": "Subtotal"}, {"cell": "E14", "value": "=SUM(E9:E12)"}, {"cell": "D15", "value": "Tax"}, {"cell": "E15", "value": "20%"}, {"cell": "D16", "value": "Tax amount"}, {"cell": "E16", "value": "=E14*E15"}, {"cell": "D17", "value": "Total"}, {"cell": "E17", "value": "=E14+E16"}, {"cell": "A19", "value": "Pay to: bank, account number, reference"}]},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A1:E1", "format": {"size": 22, "bold": true}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A2:E2", "format": {"color": "5B6472"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A4:A4", "format": {"bold": true}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "D4:D6", "format": {"bold": true}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "E4:E6", "format": {"align": "right"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "E5:E6", "format": {"number_format": "yyyy-mm-dd"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A8:E8", "format": {"bold": true, "color": "FFFFFF", "fill": "1F7A5C"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "C8:E8", "format": {"align": "right"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "D9:E12", "format": {"number_format": "#,##0.00;-#,##0.00;"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A12:E12", "format": {"border": "bottom"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "E14:E14", "format": {"number_format": "#,##0.00"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "E15:E15", "format": {"number_format": "0%"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "E16:E17", "format": {"number_format": "#,##0.00"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "D17:E17", "format": {"bold": true, "size": 13, "fill": "E3F1EB"}},
+    {"op": "format_cells", "sheet": "Invoice", "range": "A19:E19", "format": {"color": "5B6472"}},
+    {"op": "size_lines", "sheet": "Invoice", "axis": "columns", "from": 1, "to": 1, "size": 90},
+    {"op": "size_lines", "sheet": "Invoice", "axis": "columns", "from": 2, "to": 2, "size": 190},
+    {"op": "size_lines", "sheet": "Invoice", "axis": "columns", "from": 3, "to": 3, "size": 75},
+    {"op": "size_lines", "sheet": "Invoice", "axis": "columns", "from": 4, "to": 5, "size": 105}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "letter", "kind": "docx", "name": "Letter", "group": "Personal",
+  "about": "A formal letter with addresses in the right places.",
+  "ops": [
+    {"op": "insert_paragraph", "paragraph": {"text": "Your name\nYour street\nTown and postcode", "align": "right"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Date", "align": "right"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Name of the person\nCompany or organisation\nStreet\nTown and postcode"}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Dear name,"}},
+    {"op": "insert_paragraph", "paragraph": {"inlines": [{"type": "text", "text": "What the letter is about", "bold": true}]}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Say why you are writing in the first sentence."}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Give the details they need: dates, amounts, reference numbers."}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Say what you would like to happen next, and by when."}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Yours sincerely,"}},
+    {"op": "insert_paragraph", "paragraph": {"text": ""}},
+    {"op": "insert_paragraph", "paragraph": {"text": "Your name"}}
+  ]
+}

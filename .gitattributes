@@ -1,0 +1,2 @@
+# The same line endings everywhere, because templates are compared byte for byte in the tests.
+* text=auto eol=lf

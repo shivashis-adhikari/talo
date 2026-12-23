@@ -1,0 +1,25 @@
+{
+  "id": "pitch", "kind": "pptx", "name": "Pitch", "group": "Work",
+  "about": "The problem, your answer, proof that it works, and what you need.",
+  "ops": [
+    {"op": "set_theme", "name": "Graphite", "colors": ["1C1C1C", "FFFFFF", "2F3338", "F1F1F0", "4C5560", "E2572B", "2B7A9E", "8C9A3B", "9A4F8C", "C99A2E"], "heading": "Arial", "body": "Arial"},
+    {"op": "set_shape_text", "slide": "256", "shape": "2", "paragraphs": [{"text": "Name of the project"}]},
+    {"op": "set_shape_text", "slide": "256", "shape": "3", "paragraphs": [{"text": "What it does, in one line"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "257", "shape": "2", "paragraphs": [{"text": "The problem, as a sentence"}]},
+    {"op": "set_shape_text", "slide": "257", "shape": "3", "paragraphs": [{"text": "Who has it"}, {"text": "What it costs them today"}]},
+    {"op": "add_slide", "layout": "Two columns"},
+    {"op": "set_shape_text", "slide": "258", "shape": "2", "paragraphs": [{"text": "What we do about it"}]},
+    {"op": "set_shape_text", "slide": "258", "shape": "3", "paragraphs": [{"text": "How it works"}, {"text": "What is different about it"}]},
+    {"op": "set_shape_text", "slide": "258", "shape": "4", "paragraphs": [{"text": "A picture of the product goes here"}]},
+    {"op": "add_slide", "layout": "Title only"},
+    {"op": "set_shape_text", "slide": "259", "shape": "2", "paragraphs": [{"text": "It is working"}]},
+    {"op": "add_slide_chart", "slide": "259", "kind": "column", "title": "Customers", "labels": ["Q1", "Q2", "Q3", "Q4"], "series": [{"name": "Customers", "values": [12, 31, 58, 94]}], "x": 54, "y": 130, "w": 852, "h": 350},
+    {"op": "add_slide", "layout": "Title only"},
+    {"op": "set_shape_text", "slide": "260", "shape": "2", "paragraphs": [{"text": "What the money is for"}]},
+    {"op": "add_table", "slide": "260", "rows": [["Area", "Amount", "What it gets us"], ["People", "60%", "Two engineers and a designer"], ["Reaching customers", "25%", "Three new cities"], ["Everything else", "15%", "Tools, travel and legal"]], "x": 54, "y": 140, "w": 852, "h": 180},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "261", "shape": "2", "paragraphs": [{"text": "What we are asking for"}]},
+    {"op": "set_shape_text", "slide": "261", "shape": "3", "paragraphs": [{"text": "The amount, or the decision you need"}, {"text": "The next step, and when"}]}
+  ]
+}

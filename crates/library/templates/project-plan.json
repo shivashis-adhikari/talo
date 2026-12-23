@@ -1,0 +1,22 @@
+{
+  "id": "project-plan", "kind": "xlsx", "name": "Project plan", "group": "Work",
+  "about": "Tasks that follow on from each other, with dates that update.",
+  "ops": [
+    {"op": "rename_sheet", "sheet": "Sheet1", "name": "Plan"},
+    {"op": "set_cells", "sheet": "Plan", "cells": [{"cell": "A1", "value": "Project plan"}, {"cell": "A2", "value": "Change the first date or any number of days, and the rest moves with it."}, {"cell": "A4", "value": "Task"}, {"cell": "B4", "value": "Who"}, {"cell": "C4", "value": "Start"}, {"cell": "D4", "value": "Days"}, {"cell": "E4", "value": "End"}, {"cell": "F4", "value": "Status"}, {"cell": "A5", "value": "Agree the goal"}, {"cell": "B5", "value": "Maya"}, {"cell": "C5", "value": "2026-01-05"}, {"cell": "D5", "value": "3"}, {"cell": "E5", "value": "=C5+D5-1"}, {"cell": "F5", "value": "Done"}, {"cell": "A6", "value": "Collect what we need"}, {"cell": "B6", "value": "Sam"}, {"cell": "C6", "value": "=E5+1"}, {"cell": "D6", "value": "5"}, {"cell": "E6", "value": "=C6+D6-1"}, {"cell": "F6", "value": "Done"}, {"cell": "A7", "value": "Make a first version"}, {"cell": "B7", "value": "Maya"}, {"cell": "C7", "value": "=E6+1"}, {"cell": "D7", "value": "10"}, {"cell": "E7", "value": "=C7+D7-1"}, {"cell": "F7", "value": "In progress"}, {"cell": "A8", "value": "Get comments"}, {"cell": "B8", "value": "Everyone"}, {"cell": "C8", "value": "=E7+1"}, {"cell": "D8", "value": "4"}, {"cell": "E8", "value": "=C8+D8-1"}, {"cell": "F8", "value": "Not started"}, {"cell": "A9", "value": "Finish and share"}, {"cell": "B9", "value": "Sam"}, {"cell": "C9", "value": "=E8+1"}, {"cell": "D9", "value": "3"}, {"cell": "E9", "value": "=C9+D9-1"}, {"cell": "F9", "value": "Not started"}, {"cell": "A11", "value": "Finished"}, {"cell": "B11", "value": "=COUNTIF(F5:F9,\"Done\")/COUNTA(F5:F9)"}]},
+    {"op": "format_cells", "sheet": "Plan", "range": "A1:F1", "format": {"size": 18, "bold": true}},
+    {"op": "format_cells", "sheet": "Plan", "range": "A2:F2", "format": {"color": "5B6472"}},
+    {"op": "format_cells", "sheet": "Plan", "range": "A4:F4", "format": {"bold": true, "color": "FFFFFF", "fill": "1F7A5C"}},
+    {"op": "format_cells", "sheet": "Plan", "range": "C5:C9", "format": {"number_format": "d mmm yyyy", "align": "left"}},
+    {"op": "format_cells", "sheet": "Plan", "range": "E5:E9", "format": {"number_format": "d mmm yyyy", "align": "left"}},
+    {"op": "format_cells", "sheet": "Plan", "range": "A5:F9", "format": {"border": "bottom"}},
+    {"op": "format_cells", "sheet": "Plan", "range": "A11:B11", "format": {"bold": true}},
+    {"op": "format_cells", "sheet": "Plan", "range": "B11:B11", "format": {"number_format": "0%"}},
+    {"op": "size_lines", "sheet": "Plan", "axis": "columns", "from": 1, "to": 1, "size": 190},
+    {"op": "size_lines", "sheet": "Plan", "axis": "columns", "from": 2, "to": 2, "size": 90},
+    {"op": "size_lines", "sheet": "Plan", "axis": "columns", "from": 3, "to": 3, "size": 105},
+    {"op": "size_lines", "sheet": "Plan", "axis": "columns", "from": 4, "to": 4, "size": 60},
+    {"op": "size_lines", "sheet": "Plan", "axis": "columns", "from": 5, "to": 6, "size": 105},
+    {"op": "freeze", "sheet": "Plan", "rows": 4, "columns": 0}
+  ]
+}

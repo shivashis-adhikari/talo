@@ -1,0 +1,26 @@
+{
+  "id": "lesson-slides", "kind": "pptx", "name": "Lesson slides", "group": "Teaching",
+  "about": "A question to start, one idea at a time, and a check at the end.",
+  "ops": [
+    {"op": "set_theme", "name": "Moss", "colors": ["1F2A24", "FFFFFF", "23483A", "EEF3EE", "2F7D57", "D9A227", "8A5A3C", "3C7FA6", "B4483C", "6E7F3A"], "heading": "Georgia", "body": "Calibri"},
+    {"op": "set_shape_text", "slide": "256", "shape": "2", "paragraphs": [{"text": "Topic of the lesson"}]},
+    {"op": "set_shape_text", "slide": "256", "shape": "3", "paragraphs": [{"text": "Class and date"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "257", "shape": "2", "paragraphs": [{"text": "Start with this question"}]},
+    {"op": "set_shape_text", "slide": "257", "shape": "3", "paragraphs": [{"text": "A question everyone can have a go at, linked to last lesson"}]},
+    {"op": "set_notes", "slide": "257", "text": "Give them two minutes to think, then ask three people."},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "258", "shape": "2", "paragraphs": [{"text": "Today"}]},
+    {"op": "set_shape_text", "slide": "258", "shape": "3", "paragraphs": [{"text": "What you will be able to do by the end"}, {"text": "Why it is useful"}]},
+    {"op": "add_slide", "layout": "Two columns"},
+    {"op": "set_shape_text", "slide": "259", "shape": "2", "paragraphs": [{"text": "The main idea"}]},
+    {"op": "set_shape_text", "slide": "259", "shape": "3", "paragraphs": [{"text": "The idea in one sentence"}, {"text": "An example"}]},
+    {"op": "set_shape_text", "slide": "259", "shape": "4", "paragraphs": [{"text": "A picture, diagram or worked example goes here"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "260", "shape": "2", "paragraphs": [{"text": "Your turn"}]},
+    {"op": "set_shape_text", "slide": "260", "shape": "3", "paragraphs": [{"text": "The exercise, step by step"}, {"text": "How long you have"}, {"text": "What to do when you finish"}]},
+    {"op": "add_slide", "layout": "Title and content"},
+    {"op": "set_shape_text", "slide": "261", "shape": "2", "paragraphs": [{"text": "Before you go"}]},
+    {"op": "set_shape_text", "slide": "261", "shape": "3", "paragraphs": [{"text": "Write one thing you learned"}, {"text": "Write one thing you still wonder about"}]}
+  ]
+}

@@ -1,0 +1,26 @@
+name: Something is wrong
+description: TALO did something it shouldn't, or a file opened or saved wrongly
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Where
+      options: [Documents, Spreadsheets, Presentations, The start window, An AI assistant, Installing]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: System and version
+      placeholder: macOS 15, TALO 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: A file that shows it
+      description: If it is about a file, attach the smallest one that shows the problem. Take out anything private first.

@@ -1,0 +1,865 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --ink: #0f1626;
+  --quiet: #4d5768;
+  --line: #dfe3ea;
+  --desk: #f3f5f8;
+  --blue: #2458e6;
+  --edge: clamp(20px, 5vw, 80px);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 19px/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(40px, 5vw, 68px);
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+::selection {
+  background: #c9dcff;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  translate: 0 -80px;
+}
+.skip:focus {
+  translate: 0;
+}
+
+/* The bar */
+.bar {
+  position: fixed;
+  z-index: 10;
+  top: 24px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding: 7px 7px 7px 18px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #0f162612, 0 10px 30px -8px #0f162638;
+  font-size: 16px;
+}
+.bar nav {
+  display: flex;
+  gap: 24px;
+}
+.bar nav a,
+footer nav a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+.bar nav a:hover,
+footer nav a:hover {
+  color: var(--ink);
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.get,
+.button {
+  display: inline-block;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.get {
+  padding: 9px 18px;
+}
+.button {
+  padding: 15px 26px;
+  font-size: 18px;
+}
+.get:hover,
+.button:hover {
+  background: #27324a;
+}
+.button.plain {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px #0f162633;
+}
+.button.plain:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* Looking through the ring */
+.open,
+.last {
+  position: relative;
+  isolation: isolate;
+  margin: 10px;
+  border-radius: 34px;
+  overflow: clip;
+  text-align: center;
+}
+.open {
+  /* The hole of the ring is 28/64 of its width: always wider than the words in it. */
+  --ring: max(1450px, 171vw, 165svh);
+  min-height: calc(100svh - 20px);
+  padding: clamp(130px, 19svh, 200px) 20px 0;
+}
+.ring {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 43svh;
+  width: var(--ring);
+  aspect-ratio: 1;
+  margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2);
+}
+.ring img {
+  width: 100%;
+  height: 100%;
+}
+.open h1 {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-size: clamp(42px, 5.9vw, 92px);
+}
+.open .say p {
+  max-width: 35em;
+  margin: 26px auto 0;
+  color: var(--quiet);
+}
+.open .do {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.windows {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: clamp(48px, 7svh, 76px) auto 0;
+  padding-bottom: 64px;
+}
+.windows img,
+.shot {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #0f162614, 0 30px 60px -18px #0a122680, 0 8px 18px -8px #0a122640;
+}
+.windows .front {
+  position: relative;
+  width: 74%;
+  margin: 0 auto;
+}
+.windows .behind {
+  position: absolute;
+  top: 9%;
+  width: 56%;
+}
+.windows .left {
+  left: -3%;
+}
+.windows .right {
+  right: -3%;
+}
+
+/* A number and the cell it comes from */
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(100px, 13vw, 190px) var(--edge);
+}
+.words p {
+  max-width: 27em;
+  margin-top: 22px;
+  color: var(--quiet);
+}
+.demo {
+  position: relative;
+  min-width: 0;
+  font-size: 17px;
+}
+.sheet,
+.page {
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #0f16261a, 0 24px 50px -20px #0a122659;
+}
+.demo .title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+.sheet {
+  width: min(380px, 100%);
+  overflow: hidden;
+}
+.sheet .title {
+  border-radius: 14px 14px 0 0;
+  background: #e6f5f0;
+}
+.demo table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.demo th,
+.demo thead td {
+  width: 38px;
+  background: var(--desk);
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 400;
+}
+.demo thead th {
+  width: auto;
+  height: 28px;
+}
+.demo th,
+.demo td {
+  border: 1px solid var(--line);
+}
+.demo tr > :first-child {
+  border-left: 0;
+}
+.demo tr > :last-child {
+  border-right: 0;
+}
+.demo tbody td {
+  height: 42px;
+  padding: 0 12px;
+}
+.demo tbody td:last-child {
+  text-align: right;
+}
+.demo .sum td {
+  font-weight: 700;
+}
+.demo td.cell {
+  padding: 0;
+}
+.demo input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  outline: 2.5px solid #0e9c84;
+  outline-offset: -1px;
+}
+.demo input:focus {
+  background: #effaf7;
+  outline-width: 3.5px;
+}
+#try {
+  position: absolute;
+  top: 164px;
+  left: min(380px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #07604f;
+  font-weight: 600;
+}
+#try::before {
+  content: "";
+  width: 34px;
+  border-top: 2.5px solid #0e9c84;
+}
+.page {
+  position: relative;
+  width: min(470px, 92%);
+  margin: 26px 0 0 auto;
+}
+.page .title {
+  border-radius: 14px 14px 0 0;
+  background: #e8effe;
+}
+.page .text {
+  padding: 22px 26px 20px;
+  font-size: 21px;
+  line-height: 1.6;
+}
+mark {
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: #d9f3eb;
+  box-shadow: inset 0 -2px #0e9c84;
+  color: inherit;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+mark.old {
+  background: #ffe9c7;
+  box-shadow: inset 0 -2px #d98514;
+}
+.ask {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--out);
+}
+.ask.up {
+  grid-template-rows: 1fr;
+}
+.ask > div {
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  margin: 0 26px;
+}
+.ask ul {
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.ask li b {
+  color: #07604f;
+}
+.ask span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 4px 24px 0;
+}
+.ask button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ask button + button {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px #0f162633;
+}
+.ask button:hover {
+  background: #1a47c4;
+}
+.ask button + button:hover {
+  background: var(--desk);
+}
+
+/* The three ribbons of the ring, laid flat: dark where they come in, light and round where they end */
+.ribbons {
+  display: grid;
+  overflow-x: clip;
+  padding-bottom: 60px;
+}
+.ribbon {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 80px);
+  width: 96%;
+  padding: clamp(64px, 6.5vw, 104px) 0;
+  box-shadow: 0 22px 44px -14px #0a12268c;
+  color: #fff;
+}
+.ribbon.folio,
+.ribbon.deck {
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  padding-left: var(--edge);
+  padding-right: clamp(90px, 11vw, 190px);
+  border-radius: 0 999px 999px 0;
+}
+.ribbon.grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+  justify-self: end;
+  margin: -34px 0;
+  padding-right: var(--edge);
+  padding-left: clamp(90px, 11vw, 190px);
+  border-radius: 999px 0 0 999px;
+}
+.ribbon.folio {
+  z-index: 3;
+  background: linear-gradient(100deg, #1a37b8 10%, #2458e6 52%, #5db0ff);
+}
+.ribbon.grid {
+  z-index: 2;
+  background: linear-gradient(-100deg, #07604f 10%, #0a7a66 45%, #5fe8cf);
+}
+.ribbon.deck {
+  z-index: 1;
+  background: linear-gradient(100deg, #b02810 10%, #c63d0c 42%, #f0600f 68%, #ffc084);
+}
+.ribbon.grid .words {
+  order: 2;
+}
+.ribbon .words p {
+  color: #fff;
+}
+.ribbon .mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 26px;
+  padding: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Assistants. The picked question decides which answer shows. */
+.helper {
+  margin: 10px;
+  padding: clamp(80px, 9vw, 140px) calc(var(--edge) - 10px) clamp(64px, 7vw, 104px);
+  border-radius: 34px;
+  background: var(--ink);
+  color: #fff;
+}
+.asks {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-rows: auto 1fr;
+  gap: 40px clamp(40px, 5vw, 84px);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.asks h2 {
+  font-size: clamp(38px, 4.2vw, 60px);
+}
+.asks .words p,
+.helper .after,
+.asks figcaption {
+  color: #c3cad6;
+}
+.asks fieldset {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.asks legend {
+  padding: 0 0 14px;
+  font-weight: 600;
+}
+.asks label {
+  position: relative;
+  max-width: 25em;
+  padding: 13px 20px;
+  border-radius: 24px 24px 24px 6px;
+  background: #ffffff1c;
+  font-size: 18px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.asks label:hover {
+  background: #ffffff33;
+}
+.asks label:has(:checked) {
+  background: #fff;
+  color: var(--ink);
+}
+.asks label:has(:focus-visible) {
+  outline: 3px solid #5db0ff;
+  outline-offset: 3px;
+}
+.asks input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.answers {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  align-self: center;
+}
+.answers figure {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 0.35s, translate 0.5s var(--out), visibility 0.35s;
+}
+.asks:has(#ask-slides:checked) figure:nth-child(1),
+.asks:has(#ask-budget:checked) figure:nth-child(2),
+.asks:has(#ask-essay:checked) figure:nth-child(3) {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+}
+.answers img {
+  border-radius: 12px;
+}
+.answers figcaption {
+  margin-top: 16px;
+  font-size: 17px;
+}
+.helper .after {
+  max-width: 1360px;
+  margin: clamp(48px, 5vw, 76px) auto 0;
+  padding-top: 26px;
+  border-top: 1px solid #ffffff2e;
+  font-size: 17px;
+}
+.helper a {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* What stays yours */
+.own {
+  background: var(--desk);
+  padding: clamp(90px, 11vw, 160px) var(--edge);
+}
+.own p {
+  max-width: 24em;
+  margin: 0 auto;
+  font-size: clamp(27px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+/* Questions */
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px clamp(40px, 6vw, 100px);
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(90px, 10vw, 150px) var(--edge);
+}
+.questions details {
+  border-bottom: 1px solid var(--line);
+}
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 6px 5px 0 0;
+  border: solid var(--quiet);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.25s var(--out);
+}
+.questions details[open] summary::after {
+  rotate: 225deg;
+  translate: 0 5px;
+}
+.questions summary:hover::after {
+  border-color: var(--ink);
+}
+.questions details p {
+  max-width: 38em;
+  padding: 0 40px 26px 0;
+  color: var(--quiet);
+}
+
+/* Get it */
+.last {
+  --ring: max(1350px, 134vw);
+  display: grid;
+  place-items: center;
+  min-height: min(860px, 96svh);
+  margin-top: 0;
+  padding: 90px 20px;
+}
+.last .ring {
+  top: 50%;
+}
+.last h2 {
+  font-size: clamp(56px, 8vw, 116px);
+}
+.last ul {
+  display: grid;
+  gap: 10px;
+  width: min(400px, 100%);
+  margin: 34px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.last li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 24px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #0f162626;
+  text-decoration: none;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.last li a:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.last li b {
+  font-weight: 650;
+}
+.last li span {
+  color: var(--quiet);
+  font-size: 16px;
+}
+.last li a.yours {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+.last li a.yours:hover {
+  background: #27324a;
+}
+.last li a.yours span {
+  color: #c3cad6;
+}
+.last .say > p {
+  max-width: 22em;
+  margin: 24px auto 0;
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  padding: 34px var(--edge) 40px;
+  font-size: 16px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+footer p {
+  margin-left: auto;
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+/* The ring turns into place once, and opens as you scroll through it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .open .ring img {
+    animation: settle 1.9s var(--out) both;
+  }
+  .windows .behind {
+    animation: out 1.3s 0.35s var(--out) both;
+  }
+  .windows .left {
+    --from: 22%;
+  }
+  .windows .right {
+    --from: -22%;
+  }
+  @supports (animation-timeline: scroll()) {
+    .open .ring {
+      animation: through linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    .last .ring {
+      animation: round linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes settle {
+  from {
+    rotate: -80deg;
+    scale: 1.3;
+  }
+}
+@keyframes out {
+  from {
+    translate: var(--from) 0;
+  }
+}
+@keyframes through {
+  to {
+    rotate: 40deg;
+    scale: 1.45;
+  }
+}
+@keyframes round {
+  from {
+    rotate: -70deg;
+  }
+  to {
+    rotate: 40deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .demo {
+    /* room for the answer, so the cell stays put while you type in it */
+    min-height: 580px;
+  }
+}
+@media (max-width: 1180px) {
+  #try {
+    position: static;
+    padding: 14px 16px 0;
+  }
+  #try::before {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  body {
+    font-size: 18px;
+  }
+  .link,
+  .asks,
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .answers {
+    grid-area: auto;
+  }
+  .ribbon.folio,
+  .ribbon.grid,
+  .ribbon.deck {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 56px 34px 64px var(--edge);
+    border-radius: 0 64px 64px 0;
+  }
+  .ribbon.grid {
+    padding: 64px var(--edge) 64px 34px;
+    border-radius: 64px 0 0 64px;
+  }
+  .ribbon.grid .words {
+    order: 0;
+  }
+  .ribbon.folio {
+    background: linear-gradient(170deg, #1a37b8, #2458e6 55%, #5db0ff);
+  }
+  .ribbon.grid {
+    background: linear-gradient(190deg, #07604f, #0a7a66 55%, #5fe8cf);
+  }
+  .ribbon.deck {
+    background: linear-gradient(170deg, #b02810, #c63d0c 50%, #ffc084);
+  }
+  footer p {
+    margin-left: 0;
+  }
+}
+@media (max-width: 680px) {
+  .shot {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .bar {
+    top: 20px;
+    width: calc(100% - 44px);
+    justify-content: space-between;
+  }
+  .bar nav {
+    display: none;
+  }
+  .windows {
+    width: 100%;
+  }
+  .windows .front {
+    width: 124%;
+    max-width: none;
+    margin-left: 6px;
+  }
+  .windows .behind {
+    display: none;
+  }
+}
